@@ -1,1 +1,24 @@
 Welcome to the apiServices wiki!
+
+The enSeven API layer provides the interface to the persistence layer, providing routes that allow gamers to sign up to play the enSeven game, as well as routes that support the game engine to persist information about game wins and losses. 
+
+Get and Post routes are protected by Auth middleware where appropriate. In most cases this middleware checks for appropriate authorization permissions ("capabilities") as well as authenticating the user's identity. 
+
+The Auth layer supports regular authorization (name + password) as well as bearer auth, passing an encoded token back to the game engine which the game engine can then use in subsequent writes or reads from the API. 
+
+The client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa. 
+
+Bearer Auth allows the client to identify the gamer on subsequent requests after signing in, without requiring the gamer to type in name and password more than once per session. Furthermore, the game engine can use the bearer auth token on the gamer's behalf as necessary as it writes data or requests data from the API layer.
+
+The first supported routes are as follows:
+
+* /signup (Post)
+This route is used to persist a new user such as a gamer to the system; it returns a token to be used by subsequent calls.
+* /signin (Post)
+This route checks a returning user's credentials. If the user's name and password match, a token is returned that can be used for subsequent calls. 
+* /api/v1/singlestat (Get and Post)
+The game engine uses this post route to post the gamer's results to the database. The get route can be used to retrieve all the results. 
+* /api/v1/playerstats (Get and Post)
+This route can be used by the game engine to return a gamer's aggregated stats.
+* /api/v1/my/singlestat/(playername) (Get)
+* /api/v1/my/playerstats/(playername) (Get)
