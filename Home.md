@@ -1,6 +1,8 @@
 Welcome to the apiServices wiki!
 
-The enSeven API layer provides the interface to the persistence layer, providing routes that allow gamers to sign up to play the enSeven game, as well as routes that support the game engine to persist information about game wins and losses. 
+The enSeven API layer supports the enSeven game product by providing sign up and login services, as well as game history services. 
+
+The API provides the interface to the persistence layer for user-specific information, including routes that allow gamers to sign up to play the enSeven game, as well as routes that support the game engine to persist information about game wins and losses. 
 
 Get and Post routes are protected by Auth middleware where appropriate. In most cases this middleware checks for appropriate authorization permissions ("capabilities") as well as authenticating the user's identity. 
 
