@@ -1,7 +1,8 @@
 Welcome to the apiServices wiki for the enSeven online game!
 
-ApiServices, Client, and Game Engine teams are working together to build out our game. The ApiServices team is James Denton, Hai Le, Ed Puzino, and Kevin O'Halloran.
+**ApiServices**, **Client**, and **Game Engine** teams are working together to build out our game. The ApiServices team is James Denton, Hai Le, Ed Puzino, and Kevin O'Halloran.
 
+## API Services 
 The API server provides the interface to the persistence layer, which is implemented using MongoDb. When users sign up, or return to play again, the API is accessed. The game engine uses API services to persist and retrieve information about wins and losses.
 
 The Auth layer supports regular authorization (name + password) as well as "bearer auth", which passes an encoded token back to the game engine to use in subsequent writes and reads to and from the API. After signing in with user name and password, the token allows the client to identify the gamer on subsequent requests without requiring the gamer to type in his or her credentials more than once per session. Furthermore, the game engine can use the token on the gamer's behalf as necessary as it writes data or requests data from the API layer.
@@ -12,7 +13,8 @@ The API layer implements a simple Access Control List (ACL) architecture for tra
 
 The game client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa.
 
-The first supported routes are as follows:
+## Routes
+The above functionality is managed via routes. The first supported routes are as follows:
 
 * **/signup (Post)**
 This route is used to persist a new user such as a gamer to the system; it returns a token to be used by subsequent calls.
