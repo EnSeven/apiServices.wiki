@@ -11,7 +11,7 @@ Get and Post routes are protected by Auth middleware where appropriate. In most 
 
 The API layer implements a simple Access Control List (ACL) architecture for tracking users and their permissions. Users are assigned a role (typically "gamer"), which has a specific list of privileges (called "capabilities.")
 
-The game client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa.
+The game client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa. In other cases, the game engine is delegated by the client to communicate directly with the API layer as appropriate.
 
 ## Routes
 The above functionality is managed via routes. The first supported routes are as follows:
