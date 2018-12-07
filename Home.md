@@ -1,6 +1,8 @@
-Welcome to the apiServices wiki!
+Welcome to the apiServices wiki for the enSeven online multi-player game!
 
-The enSeven API layer supports the enSeven game product by providing sign up and login services, as well as game history services. 
+ApiServices, Client, and Game Engine teams are working together to build out our game. 
+
+The enSeven API layer supports the enSeven game product by providing sign up and login services, as well as game play history services. 
 
 The API provides the interface to the persistence layer for user-specific information, including routes that allow gamers to sign up to play the enSeven game, as well as routes that support the game engine to persist information about game wins and losses. 
 
@@ -8,7 +10,7 @@ Get and Post routes are protected by Auth middleware where appropriate. In most 
 
 The API layer implements a simple Access Control List (ACL) architecture for tracking system users and their permissions. Users are assigned a role, typically a gamer, which have a specific list of privileges (called  "capabilities.")
 
-The Auth layer supports regular authorization (name + password) as well as bearer auth, passing an encoded token back to the game engine which the game engine can then use in subsequent writes or reads from the API. 
+The Auth layer supports regular authorization (name + password) as well as "bearer auth", passing an encoded token back to the game engine which the game engine can then use in subsequent writes and reads from the API. 
 
 The client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa. 
 
