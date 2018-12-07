@@ -25,10 +25,11 @@ This route is used to persist a new user such as a gamer to the system; it retur
 * **/signin (Post)**
 This route checks a returning user's credentials. If the user's name and password match, a token is returned that can be used for subsequent calls. 
 * **/api/v1/singlestat (Get and Post)**
-The game engine uses this post route to post the gamer's results to the database. The get route can be used to retrieve all results. 
+The game engine uses this post route to post the gamer's results to the database. This route also automatically updates the aggregated player stats. The get route could be used to retrieve all results. 
 * **/api/v1/playerstats (Get and Post)**
-This route can be used by the game engine to return a gamer's aggregated stats.
+The post route could be used to update aggregated player data, although currently this is handled automatically via a post save hook on the post singlestat route. The get route could be used by the game engine to return all aggregated stats.
 * **/api/v1/my/singlestat/(playername) (Get)**
 This route can be used to get all the individual gaming records for an individual gamer.
 * **/api/v1/my/playerstats/(playername) (Get)**
+This route can be used to retrieve the single aggregate record for an individual gamer.
 This route can be used to retrieve the single aggregate record for an individual gamer.
