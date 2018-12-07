@@ -6,7 +6,7 @@ The enSeven API layer supports the enSeven game product by providing sign up and
 
 The API server provides the interface to the persistence layer, which is implemented using MongoDb. When users sign up to play, or return to play again, the API is accessed. The game engine uses API services to persist and retrieve information about wins and losses. 
 
-Get and Post routes are protected by Auth middleware where appropriate. In most cases this middleware checks for appropriate authorization permissions ("capabilities") as well as authenticating the user's identity, before granting access to the requested service.
+Get and Post routes are protected by Auth middleware where appropriate. In most cases this middleware checks for expected permissions ("capabilities") as well as authenticating the user's identity, before granting access to the requested service.
 
 The API layer implements a simple Access Control List (ACL) architecture for tracking users and their permissions. Users are assigned a role (typically "gamer"), which has a specific list of privileges (called  "capabilities.")
 
