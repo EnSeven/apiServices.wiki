@@ -1,20 +1,22 @@
 Welcome to the apiServices wiki for the enSeven online multi-player game!
 
-ApiServices, Client, and Game Engine teams are working together to build out our game. 
+ApiServices, Client, and Game Engine teams are working together to build out our game. The ApiServices team is James Denton, Hai Le, Ed Puzino, and Kevin O'Halloran.
 
 The enSeven API layer supports the enSeven game product by providing sign up and login services, as well as game play history services. 
 
-The API provides the interface to the persistence layer for user-specific information, including routes that allow gamers to sign up to play the enSeven game, as well as routes that support the game engine to persist information about game wins and losses. 
+The API provides the interface to the persistence layer for user-specific information, including allowing gamers to sign up to play the enSeven game, and support for the game engine to persist and retrieve information about wins and losses. 
 
-Get and Post routes are protected by Auth middleware where appropriate. In most cases this middleware checks for appropriate authorization permissions ("capabilities") as well as authenticating the user's identity before granting access to the requested service.
+Get and Post routes are protected by Auth middleware where appropriate. In most cases this middleware checks for appropriate authorization permissions ("capabilities") as well as authenticating the user's identity, before granting access to the requested service.
 
-The API layer implements a simple Access Control List (ACL) architecture for tracking system users and their permissions. Users are assigned a role, typically a gamer, which have a specific list of privileges (called  "capabilities.")
+The API layer implements a simple Access Control List (ACL) architecture for tracking users and their permissions. Users are assigned a role (typically "gamer"), which has a specific list of privileges (called  "capabilities.")
 
 The Auth layer supports regular authorization (name + password) as well as "bearer auth", passing an encoded token back to the game engine which the game engine can then use in subsequent writes and reads from the API. 
 
-The client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa. 
+The game client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa. 
 
-Bearer Auth allows the client to identify the gamer on subsequent requests after signing in, without requiring the gamer to type in name and password more than once per session. Furthermore, the game engine can use the bearer auth token on the gamer's behalf as necessary as it writes data or requests data from the API layer.
+After signing in with user name and password, the Bearer Auth token allows the client to identify the gamer on subsequent requests without requiring the gamer to type in his or her credentials more than once per session. 
+
+Furthermore, the game engine can use the bearer auth token on the gamer's behalf as necessary as it writes data or requests data from the API layer.
 
 The first supported routes are as follows:
 
