@@ -4,7 +4,7 @@ ApiServices, Client, and Game Engine teams are working together to build out our
 
 The enSeven API layer supports the enSeven game product by providing sign up and login services, as well as game play history services. 
 
-The API provides the interface to the persistence layer for user-specific information, including allowing gamers to sign up to play the enSeven game, and support for the game engine to persist and retrieve information about wins and losses. 
+The API server provides the interface to the persistence layer, which is implemented using MongoDb. When users sign up to play, or return to play again, the API is accessed. The game engine uses API services to persist and retrieve information about wins and losses. 
 
 Get and Post routes are protected by Auth middleware where appropriate. In most cases this middleware checks for appropriate authorization permissions ("capabilities") as well as authenticating the user's identity, before granting access to the requested service.
 
