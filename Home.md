@@ -4,6 +4,8 @@ The enSeven API layer provides the interface to the persistence layer, providing
 
 Get and Post routes are protected by Auth middleware where appropriate. In most cases this middleware checks for appropriate authorization permissions ("capabilities") as well as authenticating the user's identity. 
 
+The API layer implements a simple Access Control List (ACL) architecture for tracking system users and their permissions. Users are assigned a role, typically a gamer, which have a specific list of privileges (called  "capabilities.")
+
 The Auth layer supports regular authorization (name + password) as well as bearer auth, passing an encoded token back to the game engine which the game engine can then use in subsequent writes or reads from the API. 
 
 The client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa. 
