@@ -1,4 +1,4 @@
-Welcome to the apiServices wiki for the enSeven online multi-player game!
+Welcome to the apiServices wiki for the enSeven online game!
 
 ApiServices, Client, and Game Engine teams are working together to build out our game. The ApiServices team is James Denton, Hai Le, Ed Puzino, and Kevin O'Halloran.
 
