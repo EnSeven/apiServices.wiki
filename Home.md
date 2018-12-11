@@ -14,7 +14,7 @@ The API layer implements a simple Access Control List (ACL) architecture for tra
 The game client communicates directly only with the game engine. The API communicates directly only with the game engine. Consequently in certain cases, such as signup, the game engine passes along requests from the client to the API and vice versa. In other cases, the game engine is delegated by the client to communicate directly with the API layer as appropriate.
 
 ## Routes
-The above functionality is managed via routes. The first supported routes are as follows:
+The above functionality is exposed via routes. The first supported routes are as follows:
 
 * **/signup (Post)**
 This route is used to persist a new user such as a gamer to the system; it returns a token to be used by subsequent calls.
